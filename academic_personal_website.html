@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thunikesi Sreyas Reddy</title>
+  <meta name="description" content="Academic homepage of Thunikesi Sreyas Reddy — Software Engineer at Microsoft and B.Tech. CSE graduate from IIT Bombay. Research in Reinforcement Learning, Representation Learning, and Robotics." />
+
+  <!-- Google Fonts: Newsreader (editorial serif), Inter (clean sans-serif), JetBrains Mono (metadata/tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure typography, editorial academic palette, and class-based dark mode
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FDFDFB',
+            ink: '#18181B',
+            muted: '#52525B',
+            hairline: '#E4E4E7',
+            navy: {
+              DEFAULT: '#1B4F72',
+              hover: '#154360',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Initialize persisted theme before paint to avoid flash of unstyled mode -->
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted browsing contexts
+      }
+    })();
+  </script>
+</head>
+
+<body class="bg-[#FDFDFB] text-[#18181B] dark:bg-[#0E1117] dark:text-[#F4F4F5] font-sans text-[15.5px] leading-[1.7] antialiased selection:bg-[#1B4F72]/15 selection:text-[#1B4F72] dark:selection:bg-[#7DD3FC]/25 dark:selection:text-[#BAE6FD]">
+
+  <!-- ==================== STICKY MINIMAL TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FDFDFB]/90 dark:bg-[#0E1117]/90 backdrop-blur-md border-b border-[#E4E4E7] dark:border-zinc-800/80">
+    <nav class="max-w-[820px] mx-auto px-5 sm:px-6 h-14 flex items-center justify-between" aria-label="Primary Navigation">
+      <!-- Left: Name / Home Anchor -->
+      <a href="#top" class="font-serif text-[18px] font-medium tracking-tight text-[#18181B] dark:text-zinc-100 hover:text-[#1B4F72] dark:hover:text-[#7DD3FC] transition-colors">
+        Thunikesi Sreyas Reddy
+      </a>
+
+      <!-- Right: Section Links + Theme Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        <div class="hidden md:flex items-center gap-6 text-[14px] text-[#52525B] dark:text-zinc-400">
+          <a href="#research" class="hover:text-[#1B4F72] dark:hover:text-[#7DD3FC] transition-colors">Research</a>
+          <a href="#projects" class="hover:text-[#1B4F72] dark:hover:text-[#7DD3FC] transition-colors">Projects</a>
+          <a href="#experience" class="hover:text-[#1B4F72] dark:hover:text-[#7DD3FC] transition-colors">Experience</a>
+          <a href="#honors" class="hover:text-[#1B4F72] dark:hover:text-[#7DD3FC] transition-colors">Honors</a>
+        </div>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark mode"
+          class="p-2 rounded-lg text-[#52525B] dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/80 hover:text-[#18181B] dark:hover:text-zinc-100 transition-colors"
+        >
+          <!-- Sun icon (visible in dark mode) -->
+          <svg class="hidden dark:block w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (visible in light mode) -->
+          <svg class="block dark:hidden w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="md:hidden p-2 rounded-lg text-[#52525B] dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/80 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#E4E4E7] dark:border-zinc-800/80 bg-[#FDFDFB] dark:bg-[#0E1117] px-6 py-3">
+      <div class="flex flex-col space-y-2 text-[14px] text-[#52525B] dark:text-zinc-400">
+        <a href="#research" class="mobile-nav-link py-1.5 hover:text-[#1B4F72] dark:hover:text-[#7DD3FC]">Research</a>
+        <a href="#projects" class="mobile-nav-link py-1.5 hover:text-[#1B4F72] dark:hover:text-[#7DD3FC]">Projects</a>
+        <a href="#experience" class="mobile-nav-link py-1.5 hover:text-[#1B4F72] dark:hover:text-[#7DD3FC]">Experience</a>
+        <a href="#honors" class="mobile-nav-link py-1.5 hover:text-[#1B4F72] dark:hover:text-[#7DD3FC]">Honors</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top" class="max-w-[820px] mx-auto px-5 sm:px-6 pt-12 sm:pt-16 pb-20">
+
+    <!-- 1. HERO / BIO SECTION -->
+    <section aria-label="Introduction" class="scroll-mt-24">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-8 sm:gap-10">
+
+        <!-- Left Column: Name, Subtitle, Bio, Inline Links -->
+        <div class="flex-1 min-w-0">
+          <h1 class="font-serif text-[34px] sm:text-[40px] font-medium tracking-tight text-[#18181B] dark:text-zinc-50 leading-[1.15]">
+            Thunikesi Sreyas Reddy
+          </h1>
+          <p class="mt-2 text-[14.5px] font-medium text-[#52525B] dark:text-zinc-400">
+            Software Engineer at Microsoft &middot; B.Tech. CSE, IIT Bombay '26
+          </p>
+
+          <div class="mt-5 space-y-3.5 text-[#27272A] dark:text-zinc-300 leading-[1.72]">
+            <p>
+              I am currently working as a Software Engineer at Microsoft in Hyderabad. I graduated in May 2026 with a B.Tech. in Computer Science and Engineering from the Indian Institute of Technology Bombay (CPI: 9.38/10).
+            </p>
+            <p>
+              My research interests lie at the intersection of reinforcement learning, representation learning, and robotics&mdash;specifically how agents can learn abstract world models, plan for new tasks, and keep adapting after deployment, combining mathematical rigor with practical applications.
+            </p>
+          </div>
+
+          <!-- Inline Icon + Text Links Row -->
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px] font-medium">
+            <a
+              href="mailto:sreyas35741236@gmail.com"
+              class="inline-flex items-center gap-1.5 text-[#1B4F72] dark:text-[#7DD3FC] hover:text-[#154360] dark:hover:text-sky-200 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Email</span>
+            </a>
+
+            <a
+              href="https://linkedin.com/in/thunikesi-sreyas-reddy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[#1B4F72] dark:text-[#7DD3FC] hover:text-[#154360] dark:hover:text-sky-200 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <!-- Replace #github with your GitHub profile URL (e.g. https://github.com/yourusername) -->
+            <a
+              href="#github"
+              data-placeholder="Replace #github in index.html with your GitHub profile URL"
+              class="placeholder-link inline-flex items-center gap-1.5 text-[#1B4F72] dark:text-[#7DD3FC] hover:text-[#154360] dark:hover:text-sky-200 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <!-- Upload cv.pdf to the same folder as index.html -->
+            <a
+              href="cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[#1B4F72] dark:text-[#7DD3FC] hover:text-[#154360] dark:hover:text-sky-200 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>CV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Clean Circular Monogram Avatar -->
+        <!-- To use a real portrait photo, upload photo.jpg to your repository root and replace the div below with:
+             <img src="photo.jpg" alt="Thunikesi Sreyas Reddy" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border border-[#E4E4E7] dark:border-zinc-800 shadow-sm" /> -->
+        <div class="shrink-0 self-start">
+          <div
+            class="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-white dark:bg-[#161B22] border border-[#E4E4E7] dark:border-zinc-800 shadow-sm flex items-center justify-center select-none"
+            role="img"
+            aria-label="Monogram avatar with initials SR"
+          >
+            <span class="font-serif text-3xl sm:text-4xl font-medium tracking-wider text-[#1B4F72] dark:text-[#7DD3FC]">
+              SR
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="my-12 sm:my-14 border-[#E4E4E7] dark:border-zinc-800/80" />
+
+    <!-- 2. RESEARCH SECTION (DE-CLUTTERED FEATURE CARD, NO BIBTEX) -->
+    <section id="research" class="scroll-mt-24">
+      <h2 class="font-serif text-[26px] font-medium text-[#18181B] dark:text-zinc-50 mb-5">
+        Research
+      </h2>
+
+      <article class="bg-white dark:bg-[#141820] border border-[#E4E4E7] dark:border-zinc-800 border-l-[3px] border-l-[#D97706] dark:border-l-[#F59E0B] rounded-xl p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+
+        <!-- Top Metadata Bar: Award Badge + Status Pill (Left) & Date (Right) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Prominent Warm Gold / Amber Highlight Badge -->
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] dark:bg-[#451A03]/70 dark:text-[#FCD34D] dark:border-[#D97706]/80">
+              <svg class="w-3.5 h-3.5 shrink-0 text-[#D97706] dark:text-[#FBBF24]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V4H7v8zm-2-6h2v4a3 3 0 01-2-2.83V6zm14 0h-2v4a3 3 0 002-2.83V6z" />
+              </svg>
+              <span>Thomas A. Dooie, Class of 1974 Research Excellence Award</span>
+            </span>
+
+            <!-- Subtle Status Pill -->
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full font-mono text-[11.5px] font-medium bg-[#F0F6FA] text-[#1B4F72] border border-[#C6DCEB] dark:bg-[#1B4F72]/25 dark:text-[#7DD3FC] dark:border-[#1B4F72]/60">
+              Under Review &middot; AAAI 2027
+            </span>
+          </div>
+
+          <span class="font-mono text-[12px] text-[#52525B] dark:text-zinc-400 shrink-0">
+            Autumn 2025 &ndash; Spring 2026
+          </span>
+        </div>
+
+        <!-- Research Title & Concise Advisor Line -->
+        <h3 class="font-serif text-[21px] sm:text-[22px] font-medium text-[#18181B] dark:text-zinc-50 leading-snug">
+          MDPs with Distributional Strategies &amp; Distributional Rewards
+        </h3>
+
+        <p class="mt-1.5 text-[13.5px] text-[#52525B] dark:text-zinc-400">
+          B.Tech. Thesis &middot; Advised by Prof. S. Akshay (IITB) &amp; Prof. &#272;or&#273;e &#381;ikeli&#263; (NTU)
+        </p>
+
+        <!-- Accessible Single-Paragraph Summary -->
+        <p class="mt-4 text-[15px] text-[#27272A] dark:text-zinc-300 leading-[1.7]">
+          Studied Markov Decision Processes as distribution transformers, where a policy evolves an entire probability distribution over states rather than a single state. Developed a sound and semi-complete algorithm for synthesizing optimal policies with safe distributional reachability under strictly negative rewards, and extended the framework to distributional rewards that score global state distributions directly&mdash;proving exact policy evaluation and optimality checking are Skolem-hard, and designing &epsilon;-optimal finite-horizon algorithms for both concave and convex reward settings.
+        </p>
+
+        <!-- Action Row: Single Read Abstract Toggle -->
+        <div class="mt-5 pt-4 border-t border-[#E4E4E7]/70 dark:border-zinc-800/80">
+          <button
+            id="abstract-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="abstract-drawer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13px] font-medium text-[#1B4F72] dark:text-[#7DD3FC] bg-[#F0F6FA] dark:bg-[#1B4F72]/20 hover:bg-[#E1EEF6] dark:hover:bg-[#1B4F72]/35 border border-[#C6DCEB] dark:border-[#1B4F72]/50 transition-colors"
+          >
+            <span id="abstract-toggle-label">Read Abstract</span>
+            <svg id="abstract-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Smoothly Expandable Abstract Drawer -->
+          <div
+            id="abstract-drawer"
+            class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out"
+          >
+            <div class="overflow-hidden">
+              <div class="mt-3.5 p-4 rounded-lg bg-[#FDFDFB] dark:bg-[#0E1117] border border-[#E4E4E7] dark:border-zinc-800 text-[14px] text-[#52525B] dark:text-zinc-300 leading-relaxed">
+                Viewing a Markov Decision Process as a transformer over probability distributions provides a natural abstraction for large multi-agent populations and macroscopic dynamical systems. While standard state-action rewards evaluate individual transitions, population-level goals&mdash;such as coordinating agents into a spatial formation while minimizing congestion&mdash;depend directly on the overall state distribution. We first construct a sound and semi-complete policy synthesis algorithm for safe distributional reachability under strictly negative rewards. We then formalize distributional rewards defined over state distributions, prove that exact policy evaluation and optimality verification are Skolem-hard, and design &epsilon;-optimal finite-horizon policy synthesis algorithms for both concave and convex reward settings.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <hr class="my-12 sm:my-14 border-[#E4E4E7] dark:border-zinc-800/80" />
+
+    <!-- 3. SELECTED PROJECTS SECTION (CLEAN 2x2 GRID) -->
+    <section id="projects" class="scroll-mt-24">
+      <h2 class="font-serif text-[26px] font-medium text-[#18181B] dark:text-zinc-50 mb-5">
+        Selected Projects
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Project Card 1 -->
+        <article class="h-full flex flex-col bg-white dark:bg-[#141820] border border-[#E4E4E7] dark:border-zinc-800 rounded-xl p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B4F72]/40 dark:hover:border-[#7DD3FC]/40 hover:shadow-sm">
+          <span class="font-mono text-[11px] font-medium tracking-wider uppercase text-[#1B4F72] dark:text-[#7DD3FC]">
+            Computer Vision
+          </span>
+          <h3 class="mt-2 font-serif text-[19px] font-semibold text-[#18181B] dark:text-zinc-50 leading-snug">
+            Text-Prompted Segmentation for Drywall Inspection
+          </h3>
+          <p class="mt-2.5 text-[14.2px] text-[#52525B] dark:text-zinc-400 leading-relaxed">
+            Built a text-guided segmentation pipeline using CLIPSeg to localize drywall cracks and taping areas. Fine-tuned only the decoder on frozen CLIP encoders with varied prompt phrasings for better generalization.
+          </p>
+          <div class="mt-auto pt-4 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">PyTorch</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">CLIPSeg</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">Vision</span>
+          </div>
+        </article>
+
+        <!-- Project Card 2 -->
+        <article class="h-full flex flex-col bg-white dark:bg-[#141820] border border-[#E4E4E7] dark:border-zinc-800 rounded-xl p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B4F72]/40 dark:hover:border-[#7DD3FC]/40 hover:shadow-sm">
+          <span class="font-mono text-[11px] font-medium tracking-wider uppercase text-[#1B4F72] dark:text-[#7DD3FC]">
+            GPU Systems
+          </span>
+          <h3 class="mt-2 font-serif text-[19px] font-semibold text-[#18181B] dark:text-zinc-50 leading-snug">
+            CUDA Kernel Development for Deep Learning
+          </h3>
+          <p class="mt-2.5 text-[14.2px] text-[#52525B] dark:text-zinc-400 leading-relaxed">
+            Implemented Flash Attention from scratch in CUDA using tiling and shared memory to reduce HBM reads and writes. Built a multi-layer perceptron in CUDA with gradient checkpointing to save GPU memory.
+          </p>
+          <div class="mt-auto pt-4 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">CUDA</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">C++</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">GPU Kernels</span>
+          </div>
+        </article>
+
+        <!-- Project Card 3 -->
+        <article class="h-full flex flex-col bg-white dark:bg-[#141820] border border-[#E4E4E7] dark:border-zinc-800 rounded-xl p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B4F72]/40 dark:hover:border-[#7DD3FC]/40 hover:shadow-sm">
+          <span class="font-mono text-[11px] font-medium tracking-wider uppercase text-[#1B4F72] dark:text-[#7DD3FC]">
+            Compilers
+          </span>
+          <h3 class="mt-2 font-serif text-[19px] font-semibold text-[#18181B] dark:text-zinc-50 leading-snug">
+            C-like Language Compiler Development
+          </h3>
+          <p class="mt-2.5 text-[14.2px] text-[#52525B] dark:text-zinc-400 leading-relaxed">
+            Built an end-to-end compiler for a C-like language supporting conditionals, control flow, and functions. Implemented lexical analysis, AST parsing, three-address code, and RTL generation.
+          </p>
+          <div class="mt-auto pt-4 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">C++</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">Compilers</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">AST / RTL</span>
+          </div>
+        </article>
+
+        <!-- Project Card 4 -->
+        <article class="h-full flex flex-col bg-white dark:bg-[#141820] border border-[#E4E4E7] dark:border-zinc-800 rounded-xl p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B4F72]/40 dark:hover:border-[#7DD3FC]/40 hover:shadow-sm">
+          <span class="font-mono text-[11px] font-medium tracking-wider uppercase text-[#1B4F72] dark:text-[#7DD3FC]">
+            Operating Systems
+          </span>
+          <h3 class="mt-2 font-serif text-[19px] font-semibold text-[#18181B] dark:text-zinc-50 leading-snug">
+            Operating System Internals with xv6
+          </h3>
+          <p class="mt-2.5 text-[14.2px] text-[#52525B] dark:text-zinc-400 leading-relaxed">
+            Implemented lazy allocation, copy-on-write fork, and a dynamic memory allocator in C within the xv6 kernel. Extended the file system with large files, symbolic links, and a basic UNIX mmap system call.
+          </p>
+          <div class="mt-auto pt-4 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">C</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">xv6</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-[#52525B] dark:text-zinc-300">OS Kernel</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <hr class="my-12 sm:my-14 border-[#E4E4E7] dark:border-zinc-800/80" />
+
+    <!-- 4. EXPERIENCE & TEACHING SECTION -->
+    <section id="experience" class="scroll-mt-24">
+      <h2 class="font-serif text-[26px] font-medium text-[#18181B] dark:text-zinc-50 mb-6">
+        Experience &amp; Teaching
+      </h2>
+
+      <!-- Industry Subsection -->
+      <div class="mb-7">
+        <h3 class="font-mono text-[11.5px] font-medium tracking-wider uppercase text-[#52525B] dark:text-zinc-400 mb-3.5">
+          Industry
+        </h3>
+        <div class="space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+            <div>
+              <span class="font-semibold text-[#18181B] dark:text-zinc-100">Software Engineer</span>
+              <span class="text-[#52525B] dark:text-zinc-400"> &middot; Microsoft</span>
+            </div>
+            <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0">
+              Jun. 2026 &ndash; Present &middot; Hyderabad, India
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+            <div>
+              <span class="font-semibold text-[#18181B] dark:text-zinc-100">Software Engineering Intern</span>
+              <span class="text-[#52525B] dark:text-zinc-400"> &middot; Microsoft</span>
+            </div>
+            <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0">
+              Summer 2025 &middot; Hyderabad, India
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teaching Subsection -->
+      <div>
+        <h3 class="font-mono text-[11.5px] font-medium tracking-wider uppercase text-[#52525B] dark:text-zinc-400 mb-3.5">
+          Teaching
+        </h3>
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+            <div>
+              <span class="font-semibold text-[#18181B] dark:text-zinc-100">Teaching Assistant, Network Performance Analysis (CS681)</span>
+              <span class="text-[#52525B] dark:text-zinc-400"> &middot; IIT Bombay</span>
+              <p class="text-[14.2px] text-[#52525B] dark:text-zinc-400 mt-0.5">
+                Conducted vivas (oral examinations), graded exams, and assisted with course assignments.
+              </p>
+            </div>
+            <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0">
+              Spring 2026
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+            <div>
+              <span class="font-semibold text-[#18181B] dark:text-zinc-100">Teaching Assistant, Discrete Structures (CS105)</span>
+              <span class="text-[#52525B] dark:text-zinc-400"> &middot; IIT Bombay</span>
+              <p class="text-[14.2px] text-[#52525B] dark:text-zinc-400 mt-0.5">
+                Led weekly tutorials and doubt-clearing sessions for 50+ students and assisted with grading.
+              </p>
+            </div>
+            <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0">
+              Autumn 2024
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-12 sm:my-14 border-[#E4E4E7] dark:border-zinc-800/80" />
+
+    <!-- 5. HONORS & AWARDS SECTION -->
+    <section id="honors" class="scroll-mt-24">
+      <h2 class="font-serif text-[26px] font-medium text-[#18181B] dark:text-zinc-50 mb-4">
+        Honors &amp; Awards
+      </h2>
+
+      <ul class="divide-y divide-[#E4E4E7] dark:divide-zinc-800/80">
+        <li class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+          <span class="text-[#27272A] dark:text-zinc-200">
+            Thomas A. Dooie, Class of 1974 Research Excellence Award for B.Tech. Thesis
+          </span>
+          <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0 tabular-nums">
+            2026
+          </span>
+        </li>
+
+        <li class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+          <span class="text-[#27272A] dark:text-zinc-200">
+            Perfect 10/10 SPI in both senior-year semesters (Semesters 7 and 8)
+          </span>
+          <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0 tabular-nums">
+            2025&ndash;2026
+          </span>
+        </li>
+
+        <li class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+          <span class="text-[#27272A] dark:text-zinc-200">
+            Merit-cum-Means Scholarship for all four years of undergraduate study, IIT Bombay
+          </span>
+          <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0 tabular-nums">
+            2022&ndash;2026
+          </span>
+        </li>
+
+        <li class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+          <span class="text-[#27272A] dark:text-zinc-200">
+            All India Rank 162 in JEE Advanced (among 150,000+ candidates)
+          </span>
+          <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0 tabular-nums">
+            2022
+          </span>
+        </li>
+
+        <li class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+          <span class="text-[#27272A] dark:text-zinc-200">
+            KVPY SX 2021 Fellowship (All India Rank 304 among 50,000 candidates)
+          </span>
+          <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0 tabular-nums">
+            2022
+          </span>
+        </li>
+
+        <li class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-6">
+          <span class="text-[#27272A] dark:text-zinc-200">
+            National Top 1% in IOQC Part I (Indian Olympiad Qualifier in Chemistry)
+          </span>
+          <span class="font-mono text-[12.5px] text-[#52525B] dark:text-zinc-400 shrink-0 tabular-nums">
+            2022
+          </span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ==================== 6. MINIMAL FOOTER ==================== -->
+  <footer class="max-w-[820px] mx-auto px-5 sm:px-6 pb-12">
+    <hr class="mb-6 border-[#E4E4E7] dark:border-zinc-800/80" />
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[13.5px] text-[#52525B] dark:text-zinc-500">
+      <span>&copy; 2026 Thunikesi Sreyas Reddy</span>
+      <a
+        href="mailto:sreyas35741236@gmail.com"
+        class="font-mono text-[12.5px] hover:text-[#1B4F72] dark:hover:text-[#7DD3FC] transition-colors"
+      >
+        sreyas35741236@gmail.com
+      </a>
+    </div>
+  </footer>
+
+  <!-- Subtle Non-Blocking Toast Notice for Placeholder Links -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-1 transition-all duration-150 px-3.5 py-2 rounded-lg bg-[#18181B] dark:bg-zinc-100 text-white dark:text-[#18181B] text-xs font-medium shadow-md"
+  ></div>
+
+  <!-- Minimal Interactive Scripts -->
+  <script>
+    (function () {
+      // Light / Dark Mode Toggle (persisted in localStorage)
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          } catch (e) {
+            // Ignore storage errors
+          }
+        });
+      }
+
+      // Mobile Navigation Drawer
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Smooth Abstract Drawer Toggle
+      const abstractToggle = document.getElementById('abstract-toggle');
+      const abstractLabel = document.getElementById('abstract-toggle-label');
+      const abstractChevron = document.getElementById('abstract-chevron');
+      const abstractDrawer = document.getElementById('abstract-drawer');
+      if (abstractToggle && abstractDrawer) {
+        abstractToggle.addEventListener('click', () => {
+          const isOpen = abstractToggle.getAttribute('aria-expanded') === 'true';
+          abstractToggle.setAttribute('aria-expanded', String(!isOpen));
+          abstractDrawer.classList.toggle('grid-rows-[0fr]', isOpen);
+          abstractDrawer.classList.toggle('grid-rows-[1fr]', !isOpen);
+          if (abstractLabel) {
+            abstractLabel.textContent = isOpen ? 'Read Abstract' : 'Hide Abstract';
+          }
+          if (abstractChevron) {
+            abstractChevron.classList.toggle('rotate-180', !isOpen);
+          }
+        });
+      }
+
+      // Non-blocking toast notice for placeholder links
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-1');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-1');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      document.querySelectorAll('.placeholder-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href') || '';
+          if (href.startsWith('#')) {
+            e.preventDefault();
+            showToast(link.getAttribute('data-placeholder') || 'Update this link in index.html');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
